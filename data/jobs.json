@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08T14:26:58Z",
+  "updated": "2026-12-08T22:22:12Z",
   "jobs": [
     {
       "id": "6b17beabdcd2f",
@@ -57,6 +57,30 @@
       "homeoffice": "",
       "publishing_date": "2026-12-08",
       "functions": []
+    },
+    {
+      "id": "6b185d54e013f",
+      "position": "Geschäftsführer / CEO (m/w/d)",
+      "location": "Allgäu / Bodensee / Oberschwaben",
+      "employment": "Vollzeit",
+      "homeoffice": "",
+      "publishing_date": "2026-12-08",
+      "functions": [
+        "Executive",
+        "Industrie"
+      ]
+    },
+    {
+      "id": "6b18634229888",
+      "position": "Personalleiter / Head of Human Resources (m/w/d)",
+      "location": "Allgäu / Bodensee / Oberschwaben",
+      "employment": "Vollzeit",
+      "homeoffice": "",
+      "publishing_date": "2026-12-08",
+      "functions": [
+        "Executive",
+        "Personal & Recht"
+      ]
     },
     {
       "id": "6b17bf715c138",
