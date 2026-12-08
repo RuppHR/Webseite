@@ -515,6 +515,9 @@ const CONFIG = {
   detailUrl: id => 'https://rs.starhunter.software/job-portal/job/' + encodeURIComponent(id),
   fallbackUrl: 'https://rs.starhunter.software/job-portal/overview',
   executiveTags: ['Executive', 'Executives', 'Geschäftsführung'],
+  hiddenTags: ['Professional', 'Professionals'],
+  // Stellen, deren Titel so beginnt, werden nicht gelistet, sondern hinter „Profil einreichen“ verlinkt
+  initiativePrefix: 'Initiativbewerbung',
   newDays: 14,
   branchen: [
     { key: 'bauwesen',       label: 'Bauwesen',       tags: ['Bauwesen', 'Bau'],
@@ -540,12 +543,14 @@ const CONFIG = {
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   const execSet = new Set(CONFIG.executiveTags.map(norm));
+  const hiddenSet = new Set(CONFIG.hiddenTags.map(norm));
   const tagToBranche = new Map();
   CONFIG.branchen.forEach(b => b.tags.forEach(t => tagToBranche.set(norm(t), b.key)));
   const brancheByKey = Object.fromEntries(CONFIG.branchen.map(b => [b.key, b]));
   const OTHER = 'weitere';
 
   let JOBS = [];
+  let initiativeUrl = 'kontakt.html';
   const state = { segment: null, branche: null, q: '' };
   const view = document.getElementById('view');
 
@@ -556,6 +561,7 @@ const CONFIG = {
     let executive = false;
     tags.forEach(t => {
       const n = norm(t);
+      if (hiddenSet.has(n)) return;
       if (execSet.has(n)) { executive = true; if (n === 'geschäftsführung') rest.push(t); return; }
       if (tagToBranche.has(n)) { const k = tagToBranche.get(n); if (!branchen.includes(k)) branchen.push(k); return; }
       rest.push(t);
@@ -640,7 +646,7 @@ const CONFIG = {
     const items = filtered.length
       ? `<ul class="job-list">${filtered.map(j => jobItem(j, opts.showBranche)).join('')}</ul>`
       : `<div class="state-box"><p>${state.q ? 'Keine Positionen zu Ihrer Suche gefunden.' : 'Aktuell keine offenen Positionen in diesem Bereich. Gerne nehmen wir Ihr Profil initiativ auf.'}</p>
-         ${state.q ? '' : '<a href="kontakt.html" class="btn btn-primary">Profil einreichen →</a>'}</div>`;
+         ${state.q ? '' : `<a href="${esc(initiativeUrl)}" class="btn btn-primary"${initiativeUrl === 'kontakt.html' ? '' : ' target="_blank" rel="noopener"'}>Profil einreichen →</a>`}</div>`;
     return `<div class="filter-bar">
         <div class="chips">${chips}</div>
         <input class="search" type="search" placeholder="Titel oder Ort suchen" value="${esc(state.q)}" aria-label="Positionen durchsuchen">
@@ -711,7 +717,7 @@ const CONFIG = {
     if (e.target.closest('[data-back]')) { state.q = ''; go('professionals', null); return; }
     const t = e.target.closest('.branche-tile');
     if (t) {
-      if (t.classList.contains('is-empty')) { location.href = 'kontakt.html'; return; }
+      if (t.classList.contains('is-empty')) { initiativeUrl === 'kontakt.html' ? (location.href = initiativeUrl) : window.open(initiativeUrl, '_blank', 'noopener'); return; }
       go('professionals', t.dataset.branche); return;
     }
     const c = e.target.closest('.chip');
@@ -735,7 +741,15 @@ const CONFIG = {
   }
 
   function start(raw) {
-    const list = Array.isArray(raw) ? raw : (raw.jobs || raw.data || []);
+    let list = Array.isArray(raw) ? raw : (raw.jobs || raw.data || []);
+    const pre = norm(CONFIG.initiativePrefix);
+    const initiative = list.find(j => norm(j.position).startsWith(pre));
+    list = list.filter(j => !norm(j.position).startsWith(pre));
+    if (initiative) {
+      const url = CONFIG.detailUrl(initiative.id);
+      document.querySelectorAll('.initiativ a.btn').forEach(a => { a.href = url; a.target = '_blank'; a.rel = 'noopener'; });
+      initiativeUrl = url;
+    }
     JOBS = list.map(classify);
     setCounts();
     readHash();
