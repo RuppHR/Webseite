@@ -1,0 +1,53 @@
+name: Stellen aus Starhunter synchronisieren
+
+# Holt stündlich die veröffentlichten Stellen aus dem Starhunter-Jobportal
+# und legt sie als data/jobs.json in die Webseite. Committed nur bei Änderungen.
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: jobs-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Stellen abrufen
+        run: |
+          set -euo pipefail
+          mkdir -p data
+          curl -fsSL --retry 3 \
+            "https://rs.starhunter.software/Job.Portal/Api/job-list-details/lang/de" \
+            -o /tmp/raw.json
+          jq -e '.success == 1 and (.data | type == "array")' /tmp/raw.json > /dev/null
+          jq '{
+                updated: (now | todate),
+                jobs: [ .data[] | {
+                  id, position, location, employment, homeoffice, publishing_date,
+                  functions: [ (.functions // [])[] | select(. != "") ]
+                } ]
+              }' /tmp/raw.json > /tmp/jobs.json
+          echo "Stellen: $(jq '.jobs | length' /tmp/jobs.json)"
+
+      - name: Bei Änderungen speichern
+        run: |
+          set -euo pipefail
+          if [ -f data/jobs.json ] && \
+             [ "$(jq -S '.jobs' data/jobs.json)" = "$(jq -S '.jobs' /tmp/jobs.json)" ]; then
+            echo "Keine Änderungen."
+            exit 0
+          fi
+          cp /tmp/jobs.json data/jobs.json
+          git config user.name  "jobs-sync"
+          git config user.email "jobs-sync@users.noreply.github.com"
+          git add data/jobs.json
+          git commit -m "Stellen aus Starhunter aktualisiert"
+          git push

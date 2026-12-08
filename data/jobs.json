@@ -1,0 +1,293 @@
+{
+  "updated": "2026-12-08T11:00:00Z",
+  "jobs": [
+    {
+      "id": "6b17beabdcd2f",
+      "position": "Leitung Softwareentwicklung & Digitale Lösungen (m/w/d)",
+      "location": "Region Bodensee / Allgäu",
+      "employment": "Vollzeit",
+      "homeoffice": "",
+      "publishing_date": "2026-12-08",
+      "functions": [
+        "IT"
+      ]
+    },
+    {
+      "id": "6b17c12ce4c78",
+      "position": "Lead Systems Engineer – Verteidigungssysteme (m/w/d)",
+      "location": "Region Bodensee",
+      "employment": "Vollzeit",
+      "homeoffice": "",
+      "publishing_date": "2026-12-08",
+      "functions": []
+    },
+    {
+      "id": "6b17c1abd4f3f",
+      "position": "Strategic Product Safety Manager – Antriebs- und Energiesysteme (m/w/d)",
+      "location": "Region Bodensee",
+      "employment": "Vollzeit",
+      "homeoffice": "",
+      "publishing_date": "2026-12-08",
+      "functions": [
+        "Qualitätssicherung"
+      ]
+    },
+    {
+      "id": "6b17bf715c138",
+      "position": "Teamleitung Systems Engineering & Integration – Embedded Systems (m/w/d)",
+      "location": "Region Bodensee / Allgäu",
+      "employment": "Vollzeit",
+      "homeoffice": "",
+      "publishing_date": "2026-12-08",
+      "functions": []
+    },
+    {
+      "id": "6b17bfe44a100",
+      "position": "Teamleitung Functional Safety & Reliability (m/w/d)",
+      "location": "Region Bodensee / Allgäu",
+      "employment": "Vollzeit",
+      "homeoffice": "",
+      "publishing_date": "2026-12-08",
+      "functions": []
+    },
+    {
+      "id": "6afc7c5accb58",
+      "position": "Technischer Property Manager (m/w/d)",
+      "location": "München",
+      "employment": "Vollzeit",
+      "homeoffice": "",
+      "publishing_date": "2026-12-02",
+      "functions": [
+        "Operations"
+      ]
+    },
+    {
+      "id": "6afd8d7307a12",
+      "position": "Ingenieur Versorgungstechnik TGA (m/w/d)",
+      "location": "Berlin",
+      "employment": "Vollzeit",
+      "homeoffice": "Vor-Ort",
+      "publishing_date": "2026-11-18",
+      "functions": []
+    },
+    {
+      "id": "6aeb5d001f0b3",
+      "position": "Team Lead Accounting (m/w/d)",
+      "location": "München",
+      "employment": "",
+      "homeoffice": "",
+      "publishing_date": "2026-11-04",
+      "functions": [
+        "Finanz"
+      ]
+    },
+    {
+      "id": "6acdd3bc2050e",
+      "position": "Projektleiter (m/w/d) Schlüsselfertigbau",
+      "location": "Stuttgart | Karlsruhe | München | Nürnberg",
+      "employment": "Vollzeit",
+      "homeoffice": "",
+      "publishing_date": "2026-10-13",
+      "functions": [
+        "Projektmanagement"
+      ]
+    },
+    {
+      "id": "6ace6a02b66ac",
+      "position": "Technical Development Manager (m/w/d)",
+      "location": "Düsseldorf oder Hamburg",
+      "employment": "Vollzeit",
+      "homeoffice": "",
+      "publishing_date": "2026-10-13",
+      "functions": [
+        "Projektmanagement"
+      ]
+    },
+    {
+      "id": "6ace70c3a4866",
+      "position": "Chief Development Officer (CDO) / Head of Development (m/w/d) Immobilien-Projektentwicklung",
+      "location": "München",
+      "employment": "Vollzeit",
+      "homeoffice": "",
+      "publishing_date": "2026-10-13",
+      "functions": []
+    },
+    {
+      "id": "6accfd9b7ed46",
+      "position": "Teamleiter Kalkulation (m/w/d) Schlüsselfertigbau",
+      "location": "München / Nürnberg",
+      "employment": "Vollzeit",
+      "homeoffice": "",
+      "publishing_date": "2026-10-12",
+      "functions": []
+    },
+    {
+      "id": "6acd016fe9184",
+      "position": "Teamleiter Kalkulation (m/w/d) Schlüsselfertigbau- Stuttgart",
+      "location": "Stuttgart",
+      "employment": "Vollzeit",
+      "homeoffice": "",
+      "publishing_date": "2026-10-12",
+      "functions": []
+    },
+    {
+      "id": "6ac607553eef3",
+      "position": "Senior Lead Architect / Head of Development and Construction",
+      "location": "München",
+      "employment": "Vollzeit",
+      "homeoffice": "Vor-Ort",
+      "publishing_date": "2026-10-07",
+      "functions": []
+    },
+    {
+      "id": "6abf6af40112b",
+      "position": "Betriebskostenabrechner (m/w/d)",
+      "location": "München",
+      "employment": "Vollzeit",
+      "homeoffice": "Vor-Ort",
+      "publishing_date": "2026-10-02",
+      "functions": []
+    },
+    {
+      "id": "6abf71768189c",
+      "position": "(Senior) Transaktions-  Manager Immobilien M/W/D",
+      "location": "München",
+      "employment": "Vollzeit",
+      "homeoffice": "Vor-Ort",
+      "publishing_date": "2026-10-02",
+      "functions": []
+    },
+    {
+      "id": "6abf866b3075a",
+      "position": "Oberbauleiter Rohbau (m/w/d) mit Prokura",
+      "location": "München",
+      "employment": "Vollzeit",
+      "homeoffice": "Vor-Ort",
+      "publishing_date": "2026-10-02",
+      "functions": []
+    },
+    {
+      "id": "6ab4fe9e19907",
+      "position": "Bauleiter (m/w/d) Schlüsselfertigbau/ Neubau",
+      "location": "Stuttgart / München",
+      "employment": "Vollzeit",
+      "homeoffice": "Vor-Ort",
+      "publishing_date": "2026-09-24",
+      "functions": []
+    },
+    {
+      "id": "6ab24b95d9f5c",
+      "position": "Bauleiter (m/w/d) Bauen im Bestand | Süddeutschland",
+      "location": "Augsburg | Ingolstadt | Nürnberg | Stuttgart | Karlsruhe",
+      "employment": "Vollzeit",
+      "homeoffice": "Hybrid",
+      "publishing_date": "2026-09-22",
+      "functions": []
+    },
+    {
+      "id": "6ab1019d09e2a",
+      "position": "Technischer Leiter (m/w/d)",
+      "location": "München",
+      "employment": "Vollzeit",
+      "homeoffice": "Vor-Ort",
+      "publishing_date": "2026-09-21",
+      "functions": [
+        "Geschäftsführung"
+      ]
+    },
+    {
+      "id": "6ab135dbd8da4",
+      "position": "Kaufmännischer Geschäftsführer",
+      "location": "München",
+      "employment": "Vollzeit",
+      "homeoffice": "Vor-Ort",
+      "publishing_date": "2026-09-21",
+      "functions": [
+        "Geschäftsführung"
+      ]
+    },
+    {
+      "id": "6a86de794010b",
+      "position": "kaufm. Leiter / Geschäftsführer",
+      "location": "München",
+      "employment": "Vollzeit",
+      "homeoffice": "Vor-Ort",
+      "publishing_date": "2026-08-26",
+      "functions": []
+    },
+    {
+      "id": "6a686fb92906b",
+      "position": "Oberbauleiter (m/w/d)",
+      "location": "München",
+      "employment": "Vollzeit",
+      "homeoffice": "",
+      "publishing_date": "2026-07-28",
+      "functions": []
+    },
+    {
+      "id": "6a26cb835427e",
+      "position": "Projektentwicklung -  Kalkulation (m/w/d)",
+      "location": "München",
+      "employment": "Vollzeit",
+      "homeoffice": "",
+      "publishing_date": "2026-07-02",
+      "functions": []
+    },
+    {
+      "id": "6a101289257e1",
+      "position": "(Senior) Technischer Property Manager (m/w/d)",
+      "location": "München",
+      "employment": "Vollzeit",
+      "homeoffice": "",
+      "publishing_date": "2026-05-28",
+      "functions": []
+    },
+    {
+      "id": "6a017f8ac1bdf",
+      "position": "Projektleiter (m/w/d) Bauen im Bestand | Süddeutschland",
+      "location": "Süddeutschland",
+      "employment": "Vollzeit",
+      "homeoffice": "Hybrid",
+      "publishing_date": "2026-05-11",
+      "functions": []
+    },
+    {
+      "id": "69b914a7e02c9",
+      "position": "Bauleiter (m/w/d) Bauen im Bestand",
+      "location": "Karlsruhe",
+      "employment": "Vollzeit",
+      "homeoffice": "",
+      "publishing_date": "2026-03-17",
+      "functions": []
+    },
+    {
+      "id": "69b91e31739c1",
+      "position": "Bauleiter (m/w/d) Bauen im Bestand",
+      "location": "Augsburg",
+      "employment": "Vollzeit",
+      "homeoffice": "",
+      "publishing_date": "2026-03-17",
+      "functions": []
+    },
+    {
+      "id": "69b920ae6f0fb",
+      "position": "Bauleiter (m/w/d) Bauen im Bestand",
+      "location": "Ingolstadt",
+      "employment": "Vollzeit",
+      "homeoffice": "",
+      "publishing_date": "2026-03-17",
+      "functions": []
+    },
+    {
+      "id": "69aa8df37509a",
+      "position": "Projektleiter (m/w/d) Bauen im Bestand",
+      "location": "Stuttgart",
+      "employment": "Vollzeit",
+      "homeoffice": "",
+      "publishing_date": "2026-03-15",
+      "functions": [
+        "Projektmanagement"
+      ]
+    }
+  ]
+}
