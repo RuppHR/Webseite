@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08T11:00:00Z",
+  "updated": "2026-12-08T11:06:43Z",
   "jobs": [
     {
       "id": "6b17beabdcd2f",
@@ -19,7 +19,9 @@
       "employment": "Vollzeit",
       "homeoffice": "",
       "publishing_date": "2026-12-08",
-      "functions": []
+      "functions": [
+        "Ingenieurswesen"
+      ]
     },
     {
       "id": "6b17c1abd4f3f",
@@ -39,7 +41,9 @@
       "employment": "Vollzeit",
       "homeoffice": "",
       "publishing_date": "2026-12-08",
-      "functions": []
+      "functions": [
+        "Ingenieurswesen"
+      ]
     },
     {
       "id": "6b17bfe44a100",
@@ -48,7 +52,9 @@
       "employment": "Vollzeit",
       "homeoffice": "",
       "publishing_date": "2026-12-08",
-      "functions": []
+      "functions": [
+        "Ingenieurswesen"
+      ]
     },
     {
       "id": "6afc7c5accb58",
@@ -68,7 +74,9 @@
       "employment": "Vollzeit",
       "homeoffice": "Vor-Ort",
       "publishing_date": "2026-11-18",
-      "functions": []
+      "functions": [
+        "Ingenieurswesen"
+      ]
     },
     {
       "id": "6aeb5d001f0b3",
@@ -89,6 +97,7 @@
       "homeoffice": "",
       "publishing_date": "2026-10-13",
       "functions": [
+        "Ingenieurswesen",
         "Projektmanagement"
       ]
     },
@@ -110,7 +119,9 @@
       "employment": "Vollzeit",
       "homeoffice": "",
       "publishing_date": "2026-10-13",
-      "functions": []
+      "functions": [
+        "Projektmanagement"
+      ]
     },
     {
       "id": "6accfd9b7ed46",
@@ -119,7 +130,10 @@
       "employment": "Vollzeit",
       "homeoffice": "",
       "publishing_date": "2026-10-12",
-      "functions": []
+      "functions": [
+        "Administration",
+        "Ingenieurswesen"
+      ]
     },
     {
       "id": "6acd016fe9184",
@@ -128,7 +142,10 @@
       "employment": "Vollzeit",
       "homeoffice": "",
       "publishing_date": "2026-10-12",
-      "functions": []
+      "functions": [
+        "Administration",
+        "Ingenieurswesen"
+      ]
     },
     {
       "id": "6ac607553eef3",
@@ -226,7 +243,7 @@
     },
     {
       "id": "6a26cb835427e",
-      "position": "Projektentwicklung -  Kalkulation (m/w/d)",
+      "position": "Projektentwicklung -  Kalkulation (m/w/d)",
       "location": "München",
       "employment": "Vollzeit",
       "homeoffice": "",
