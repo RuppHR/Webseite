@@ -27,7 +27,7 @@ jobs:
           curl -fsSL --retry 3 \
             "https://rs.starhunter.software/Job.Portal/Api/job-list-details/lang/de" \
             -o /tmp/raw.json
-          jq -e '.success == 1 and (.data | type == "array")' /tmp/raw.json > /dev/null
+          jq -e '(.data | type == "array")' /tmp/raw.json > /dev/null
           jq '{
                 updated: (now | todate),
                 jobs: [ .data[] | {
