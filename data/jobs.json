@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08T11:06:43Z",
+  "updated": "2026-12-08T14:26:58Z",
   "jobs": [
     {
       "id": "6b17beabdcd2f",
@@ -9,40 +9,8 @@
       "homeoffice": "",
       "publishing_date": "2026-12-08",
       "functions": [
-        "IT"
-      ]
-    },
-    {
-      "id": "6b17c12ce4c78",
-      "position": "Lead Systems Engineer – Verteidigungssysteme (m/w/d)",
-      "location": "Region Bodensee",
-      "employment": "Vollzeit",
-      "homeoffice": "",
-      "publishing_date": "2026-12-08",
-      "functions": [
-        "Ingenieurswesen"
-      ]
-    },
-    {
-      "id": "6b17c1abd4f3f",
-      "position": "Strategic Product Safety Manager – Antriebs- und Energiesysteme (m/w/d)",
-      "location": "Region Bodensee",
-      "employment": "Vollzeit",
-      "homeoffice": "",
-      "publishing_date": "2026-12-08",
-      "functions": [
-        "Qualitätssicherung"
-      ]
-    },
-    {
-      "id": "6b17bf715c138",
-      "position": "Teamleitung Systems Engineering & Integration – Embedded Systems (m/w/d)",
-      "location": "Region Bodensee / Allgäu",
-      "employment": "Vollzeit",
-      "homeoffice": "",
-      "publishing_date": "2026-12-08",
-      "functions": [
-        "Ingenieurswesen"
+        "Executive",
+        "Industrie"
       ]
     },
     {
@@ -53,7 +21,53 @@
       "homeoffice": "",
       "publishing_date": "2026-12-08",
       "functions": [
-        "Ingenieurswesen"
+        "Ingenieurwesen",
+        "Professionals"
+      ]
+    },
+    {
+      "id": "6b17c12ce4c78",
+      "position": "Lead Systems Engineer – Verteidigungssysteme (m/w/d)",
+      "location": "Region Bodensee",
+      "employment": "Vollzeit",
+      "homeoffice": "",
+      "publishing_date": "2026-12-08",
+      "functions": [
+        "Ingenieurwesen",
+        "Professionals"
+      ]
+    },
+    {
+      "id": "6b17c1abd4f3f",
+      "position": "Strategic Product Safety Manager – Antriebs- und Energiesysteme (m/w/d)",
+      "location": "Region Bodensee",
+      "employment": "Vollzeit",
+      "homeoffice": "",
+      "publishing_date": "2026-12-08",
+      "functions": [
+        "Ingenieurwesen",
+        "Professionals"
+      ]
+    },
+    {
+      "id": "6b17e2fd5296d",
+      "position": "Initiativbewerbung (m/w/d)",
+      "location": "Region Bodensee / Allgäu",
+      "employment": "Vollzeit",
+      "homeoffice": "",
+      "publishing_date": "2026-12-08",
+      "functions": []
+    },
+    {
+      "id": "6b17bf715c138",
+      "position": "Teamleitung Systems Engineering & Integration – Embedded Systems (m/w/d)",
+      "location": "Region Bodensee / Allgäu",
+      "employment": "Vollzeit",
+      "homeoffice": "",
+      "publishing_date": "2026-12-08",
+      "functions": [
+        "Ingenieurwesen",
+        "Professionals"
       ]
     },
     {
@@ -64,7 +78,8 @@
       "homeoffice": "",
       "publishing_date": "2026-12-02",
       "functions": [
-        "Operations"
+        "Professionals",
+        "Real Estate"
       ]
     },
     {
@@ -75,7 +90,8 @@
       "homeoffice": "Vor-Ort",
       "publishing_date": "2026-11-18",
       "functions": [
-        "Ingenieurswesen"
+        "Ingenieurwesen",
+        "Professionals"
       ]
     },
     {
@@ -86,7 +102,8 @@
       "homeoffice": "",
       "publishing_date": "2026-11-04",
       "functions": [
-        "Finanz"
+        "Professionals",
+        "Real Estate"
       ]
     },
     {
@@ -97,8 +114,8 @@
       "homeoffice": "",
       "publishing_date": "2026-10-13",
       "functions": [
-        "Ingenieurswesen",
-        "Projektmanagement"
+        "Bauwesen",
+        "Professionals"
       ]
     },
     {
@@ -109,7 +126,8 @@
       "homeoffice": "",
       "publishing_date": "2026-10-13",
       "functions": [
-        "Projektmanagement"
+        "Professionals",
+        "Real Estate"
       ]
     },
     {
@@ -120,7 +138,8 @@
       "homeoffice": "",
       "publishing_date": "2026-10-13",
       "functions": [
-        "Projektmanagement"
+        "Executive",
+        "Real Estate"
       ]
     },
     {
@@ -131,8 +150,8 @@
       "homeoffice": "",
       "publishing_date": "2026-10-12",
       "functions": [
-        "Administration",
-        "Ingenieurswesen"
+        "Bauwesen",
+        "Professionals"
       ]
     },
     {
@@ -143,8 +162,8 @@
       "homeoffice": "",
       "publishing_date": "2026-10-12",
       "functions": [
-        "Administration",
-        "Ingenieurswesen"
+        "Bauwesen",
+        "Professionals"
       ]
     },
     {
@@ -154,7 +173,10 @@
       "employment": "Vollzeit",
       "homeoffice": "Vor-Ort",
       "publishing_date": "2026-10-07",
-      "functions": []
+      "functions": [
+        "Executive",
+        "Real Estate"
+      ]
     },
     {
       "id": "6abf6af40112b",
@@ -163,7 +185,10 @@
       "employment": "Vollzeit",
       "homeoffice": "Vor-Ort",
       "publishing_date": "2026-10-02",
-      "functions": []
+      "functions": [
+        "Professionals",
+        "Real Estate"
+      ]
     },
     {
       "id": "6abf71768189c",
@@ -172,7 +197,10 @@
       "employment": "Vollzeit",
       "homeoffice": "Vor-Ort",
       "publishing_date": "2026-10-02",
-      "functions": []
+      "functions": [
+        "Professionals",
+        "Real Estate"
+      ]
     },
     {
       "id": "6abf866b3075a",
@@ -181,7 +209,10 @@
       "employment": "Vollzeit",
       "homeoffice": "Vor-Ort",
       "publishing_date": "2026-10-02",
-      "functions": []
+      "functions": [
+        "Bauwesen",
+        "Professionals"
+      ]
     },
     {
       "id": "6ab4fe9e19907",
@@ -190,7 +221,10 @@
       "employment": "Vollzeit",
       "homeoffice": "Vor-Ort",
       "publishing_date": "2026-09-24",
-      "functions": []
+      "functions": [
+        "Bauwesen",
+        "Professionals"
+      ]
     },
     {
       "id": "6ab24b95d9f5c",
@@ -199,7 +233,10 @@
       "employment": "Vollzeit",
       "homeoffice": "Hybrid",
       "publishing_date": "2026-09-22",
-      "functions": []
+      "functions": [
+        "Bauwesen",
+        "Professionals"
+      ]
     },
     {
       "id": "6ab1019d09e2a",
@@ -209,7 +246,8 @@
       "homeoffice": "Vor-Ort",
       "publishing_date": "2026-09-21",
       "functions": [
-        "Geschäftsführung"
+        "Bauwesen",
+        "Executive"
       ]
     },
     {
@@ -220,7 +258,8 @@
       "homeoffice": "Vor-Ort",
       "publishing_date": "2026-09-21",
       "functions": [
-        "Geschäftsführung"
+        "Bauwesen",
+        "Executive"
       ]
     },
     {
@@ -230,7 +269,10 @@
       "employment": "Vollzeit",
       "homeoffice": "Vor-Ort",
       "publishing_date": "2026-08-26",
-      "functions": []
+      "functions": [
+        "Bauwesen",
+        "Executive"
+      ]
     },
     {
       "id": "6a686fb92906b",
@@ -239,7 +281,10 @@
       "employment": "Vollzeit",
       "homeoffice": "",
       "publishing_date": "2026-07-28",
-      "functions": []
+      "functions": [
+        "Bauwesen",
+        "Professionals"
+      ]
     },
     {
       "id": "6a26cb835427e",
@@ -248,7 +293,10 @@
       "employment": "Vollzeit",
       "homeoffice": "",
       "publishing_date": "2026-07-02",
-      "functions": []
+      "functions": [
+        "Professionals",
+        "Real Estate"
+      ]
     },
     {
       "id": "6a101289257e1",
@@ -257,7 +305,10 @@
       "employment": "Vollzeit",
       "homeoffice": "",
       "publishing_date": "2026-05-28",
-      "functions": []
+      "functions": [
+        "Professionals",
+        "Real Estate"
+      ]
     },
     {
       "id": "6a017f8ac1bdf",
@@ -266,7 +317,10 @@
       "employment": "Vollzeit",
       "homeoffice": "Hybrid",
       "publishing_date": "2026-05-11",
-      "functions": []
+      "functions": [
+        "Bauwesen",
+        "Professionals"
+      ]
     },
     {
       "id": "69b914a7e02c9",
@@ -275,7 +329,10 @@
       "employment": "Vollzeit",
       "homeoffice": "",
       "publishing_date": "2026-03-17",
-      "functions": []
+      "functions": [
+        "Bauwesen",
+        "Professionals"
+      ]
     },
     {
       "id": "69b91e31739c1",
@@ -284,7 +341,10 @@
       "employment": "Vollzeit",
       "homeoffice": "",
       "publishing_date": "2026-03-17",
-      "functions": []
+      "functions": [
+        "Bauwesen",
+        "Professionals"
+      ]
     },
     {
       "id": "69b920ae6f0fb",
@@ -293,7 +353,10 @@
       "employment": "Vollzeit",
       "homeoffice": "",
       "publishing_date": "2026-03-17",
-      "functions": []
+      "functions": [
+        "Bauwesen",
+        "Professionals"
+      ]
     },
     {
       "id": "69aa8df37509a",
@@ -303,7 +366,8 @@
       "homeoffice": "",
       "publishing_date": "2026-03-15",
       "functions": [
-        "Projektmanagement"
+        "Bauwesen",
+        "Professionals"
       ]
     }
   ]
