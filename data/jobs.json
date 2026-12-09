@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08T22:22:12Z",
+  "updated": "2026-12-09T23:26:30Z",
   "jobs": [
     {
       "id": "6b17beabdcd2f",
@@ -59,6 +59,18 @@
       "functions": []
     },
     {
+      "id": "6b17bf715c138",
+      "position": "Teamleitung Systems Engineering & Integration – Embedded Systems (m/w/d)",
+      "location": "Region Bodensee / Allgäu",
+      "employment": "Vollzeit",
+      "homeoffice": "",
+      "publishing_date": "2026-12-08",
+      "functions": [
+        "Ingenieurwesen",
+        "Professionals"
+      ]
+    },
+    {
       "id": "6b185d54e013f",
       "position": "Geschäftsführer / CEO (m/w/d)",
       "location": "Allgäu / Bodensee / Oberschwaben",
@@ -80,18 +92,6 @@
       "functions": [
         "Executive",
         "Personal & Recht"
-      ]
-    },
-    {
-      "id": "6b17bf715c138",
-      "position": "Teamleitung Systems Engineering & Integration – Embedded Systems (m/w/d)",
-      "location": "Region Bodensee / Allgäu",
-      "employment": "Vollzeit",
-      "homeoffice": "",
-      "publishing_date": "2026-12-08",
-      "functions": [
-        "Ingenieurwesen",
-        "Professionals"
       ]
     },
     {
