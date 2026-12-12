@@ -278,17 +278,17 @@ p { color: var(--color-body); line-height: 1.7; }
 
 /* Stellenliste */
 .job-list { list-style: none; }
-.job {
+.job { border-bottom: 1px solid var(--color-line); }
+.job a.job-link {
   display: grid;
   grid-template-columns: 1fr auto;
   gap: 24px;
   align-items: center;
-  padding: 22px 4px;
-  border-bottom: 1px solid var(--color-line);
+  padding: 22px 8px;
+  border-radius: var(--radius-sm);
 }
-.job:hover { background: linear-gradient(90deg, var(--color-sand), transparent); }
-.job a.job-link { display: contents; }
-.job a.job-link:hover { opacity: 1; }
+.job a.job-link:hover { opacity: 1; background: linear-gradient(90deg, var(--color-sand), transparent); }
+.job a.job-link:focus-visible { outline: 2px solid var(--color-gold); outline-offset: -2px; }
 .job-title { font-family: var(--font-display); font-size: 18px; font-weight: 500; letter-spacing: -0.01em; color: var(--color-ink); line-height: 1.3; }
 .job-meta { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 8px; font-size: 13px; color: var(--color-muted); }
 .job-meta span { display: inline-flex; align-items: center; gap: 6px; }
@@ -335,6 +335,46 @@ p { color: var(--color-body); line-height: 1.7; }
   display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center;
 }
 
+.segment-grid[hidden] { display: none; }
+
+.btn-ghost { background: transparent; color: var(--color-body); padding: 14px 20px; }
+.btn-ghost:hover { color: var(--color-ink); opacity: 1; }
+
+/* Stellendetails */
+.job-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 56px;
+  align-items: start;
+}
+.job-detail-title { font-size: clamp(28px, 3.4vw, 38px); margin-bottom: 14px; }
+.job-detail .job-meta { font-size: 14px; }
+.job-desc { margin-top: 32px; padding-top: 28px; border-top: 1px solid var(--color-line); font-size: 15px; color: var(--color-body); }
+.job-desc p { margin: 0 0 14px; font-size: 15px; }
+.job-desc strong, .job-desc b { color: var(--color-ink); font-weight: 600; }
+.job-desc p > strong:only-child, .job-desc h2, .job-desc h3, .job-desc h4 {
+  display: block; font-family: var(--font-display); font-size: 18px; font-weight: 500;
+  color: var(--color-ink); margin-top: 26px; letter-spacing: -0.01em;
+}
+.job-desc ul, .job-desc ol { margin: 0 0 18px; padding-left: 0; list-style: none; }
+.job-desc li { position: relative; padding-left: 22px; margin-bottom: 8px; line-height: 1.6; }
+.job-desc li::before { content: "—"; position: absolute; left: 0; color: var(--color-gold); }
+.job-desc a { color: var(--color-ink-soft); text-decoration: underline; }
+.job-detail-bottom { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 36px; padding-top: 28px; border-top: 1px solid var(--color-line); }
+.job-detail-side { position: sticky; top: 100px; }
+.side-card { background: var(--color-sand); border-radius: var(--radius-md); padding: 28px; }
+.side-title { font-size: 11px; font-weight: 500; letter-spacing: 1.4px; text-transform: uppercase; color: var(--color-muted); margin-bottom: 10px; }
+.side-card p { font-size: 14px; margin-bottom: 18px; }
+.side-btn { width: 100%; justify-content: center; }
+.side-sep { height: 1px; background: var(--color-line); margin: 24px 0; }
+.side-link { display: block; font-size: 14px; font-weight: 500; color: var(--color-ink-soft); margin-bottom: 8px; background: none; border: none; padding: 0; cursor: pointer; font-family: var(--font-body); text-align: left; }
+.side-copy { color: var(--color-muted); font-weight: 400; }
+
+@media (max-width: 960px) {
+  .job-detail { grid-template-columns: 1fr; gap: 32px; }
+  .job-detail-side { position: static; }
+}
+
 /* ANIMATIONS */
 @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 .fade-up { animation: fadeUp 0.5s ease-out backwards; }
@@ -366,7 +406,7 @@ p { color: var(--color-body); line-height: 1.7; }
   .segment-grid { grid-template-columns: 1fr; }
   .branche-grid { grid-template-columns: 1fr; }
   .branche-tile { min-height: 0; }
-  .job { grid-template-columns: 1fr; gap: 10px; }
+  .job a.job-link { grid-template-columns: 1fr; gap: 10px; }
   .search { width: 100%; }
   .footer-grid { grid-template-columns: 1fr; }
   .footer-bottom { flex-direction: column; align-items: flex-start; }
@@ -509,14 +549,19 @@ p { color: var(--color-body); line-height: 1.7; }
                  z. B. „Bauwesen", „Real Estate", „Ingenieurwesen"
    Alles ohne Executive-Tag landet bei Professionals,
    alles ohne Branche unter „Weitere Positionen".
+
+   Die Stellendetails werden hier auf der Webseite angezeigt.
+   Nur das Bewerbungsformular liegt bei Starhunter (gleicher Tab,
+   so funktioniert „Zurück" im Browser).
    ============================================ */
 const CONFIG = {
   dataUrl: 'data/jobs.json',
-  detailUrl: id => 'https://rs.starhunter.software/job-portal/job/' + encodeURIComponent(id),
+  applyUrl: id => 'https://rs.starhunter.software/job-portal/job/' + encodeURIComponent(id) + '/apply/form',
+  starhunterUrl: id => 'https://rs.starhunter.software/job-portal/job/' + encodeURIComponent(id),
   fallbackUrl: 'https://rs.starhunter.software/job-portal/overview',
   executiveTags: ['Executive', 'Executives', 'Geschäftsführung'],
   hiddenTags: ['Professional', 'Professionals'],
-  // Stellen, deren Titel so beginnt, werden nicht gelistet, sondern hinter „Profil einreichen“ verlinkt
+  // Stellen, deren Titel so beginnt, werden nicht gelistet, sondern hinter „Profil einreichen" verlinkt
   initiativePrefix: 'Initiativbewerbung',
   newDays: 14,
   branchen: [
@@ -548,11 +593,41 @@ const CONFIG = {
   CONFIG.branchen.forEach(b => b.tags.forEach(t => tagToBranche.set(norm(t), b.key)));
   const brancheByKey = Object.fromEntries(CONFIG.branchen.map(b => [b.key, b]));
   const OTHER = 'weitere';
+  const VALID_BRANCHEN = new Set(CONFIG.branchen.map(b => b.key).concat([OTHER, 'alle']));
 
   let JOBS = [];
+  let byId = {};
   let initiativeUrl = 'kontakt.html';
-  const state = { segment: null, branche: null, q: '' };
+  let loaded = false;
+  const state = { segment: null, branche: null, job: null, q: '' };
   const view = document.getElementById('view');
+  const segGrid = document.querySelector('.segment-grid');
+
+  /* ---------- Stellenbeschreibung sicher darstellen ---------- */
+  const ALLOWED = new Set(['P', 'BR', 'UL', 'OL', 'LI', 'STRONG', 'B', 'EM', 'I', 'U', 'H2', 'H3', 'H4', 'A', 'SPAN', 'DIV']);
+  function sanitize(html) {
+    const doc = new DOMParser().parseFromString('<div>' + (html || '') + '</div>', 'text/html');
+    const walk = node => {
+      [...node.childNodes].forEach(ch => {
+        if (ch.nodeType === 3) return;
+        if (ch.nodeType !== 1 || !ALLOWED.has(ch.tagName)) {
+          if (ch.nodeType === 1 && !/^(SCRIPT|STYLE|IFRAME|OBJECT|EMBED)$/.test(ch.tagName)) {
+            walk(ch); ch.replaceWith(...ch.childNodes);
+          } else ch.remove();
+          return;
+        }
+        const href = ch.tagName === 'A' ? ch.getAttribute('href') : null;
+        [...ch.attributes].forEach(a => ch.removeAttribute(a.name));
+        if (href && /^(https?:|mailto:|tel:)/i.test(href)) { ch.setAttribute('href', href); ch.setAttribute('target', '_blank'); ch.setAttribute('rel', 'noopener'); }
+        walk(ch);
+      });
+    };
+    const root = doc.body.firstChild;
+    walk(root);
+    // leere Absätze entfernen
+    root.querySelectorAll('p').forEach(p => { if (!p.textContent.trim() && !p.querySelector('br')) p.remove(); });
+    return root.innerHTML;
+  }
 
   function classify(raw) {
     const tags = (raw.functions || []).map(stripPrefix).filter(t => t && t.trim());
@@ -567,12 +642,13 @@ const CONFIG = {
       rest.push(t);
     });
     return {
-      id: raw.id,
+      id: String(raw.id),
       title: raw.position || '',
       location: raw.location || '',
       employment: raw.employment || '',
       homeoffice: raw.homeoffice || '',
       date: raw.publishing_date || '',
+      description: raw.description || '',
       executive,
       branchen: branchen.length ? branchen : [OTHER],
       badges: rest
@@ -583,7 +659,7 @@ const CONFIG = {
   function inBranche(j, b) { return !b || b === 'alle' || j.branchen.includes(b); }
   function matchesQ(j) {
     if (!state.q) return true;
-    const hay = norm([j.title, j.location, j.badges.join(' ')].join(' '));
+    const hay = norm([j.title, j.location, j.badges.join(' '), j.branchen.map(brancheLabel).join(' ')].join(' '));
     return norm(state.q).split(/\s+/).every(w => hay.includes(w));
   }
   function brancheLabel(k) { return k === OTHER ? CONFIG.otherLabel : (brancheByKey[k] ? brancheByKey[k].label : k); }
@@ -600,57 +676,109 @@ const CONFIG = {
   }
   const plural = n => n === 1 ? '1 Position' : `${n} Positionen`;
 
-  /* ---------- Hash-Routing: #executives, #professionals, #professionals/bauwesen ---------- */
+  /* ---------- Routing über den Hash ----------
+     #executives                     Executives-Liste
+     #executives/bauwesen            Executives, gefiltert
+     #professionals                  Branchen-Kacheln
+     #professionals/bauwesen         Professionals einer Branche
+     #stelle/<id>                    Stellendetails
+  */
+  function hashFor(s) {
+    if (s.job) return '#stelle/' + encodeURIComponent(s.job);
+    if (!s.segment) return '';
+    return '#' + s.segment + (s.branche ? '/' + encodeURIComponent(s.branche) : '');
+  }
   function readHash() {
-    const [seg, br] = decodeURIComponent(location.hash.replace(/^#/, '')).split('/');
-    state.segment = (seg === 'executives' || seg === 'professionals') ? seg : null;
-    state.branche = state.segment && br ? br : null;
+    const parts = location.hash.replace(/^#/, '').split('/').map(p => { try { return decodeURIComponent(p); } catch (e) { return p; } });
+    state.job = null; state.segment = null; state.branche = null;
+    if (parts[0] === 'stelle' && parts[1]) { state.job = parts[1]; return; }
+    if (parts[0] === 'executives' || parts[0] === 'professionals') {
+      state.segment = parts[0];
+      if (parts[1] && VALID_BRANCHEN.has(parts[1])) state.branche = parts[1];
+    }
   }
-  function go(seg, br) {
-    const h = seg ? '#' + seg + (br ? '/' + br : '') : ' ';
-    if (location.hash !== h) history.pushState(null, '', h === ' ' ? location.pathname : h);
-    readHash(); render();
+  function saveScroll() {
+    try { history.replaceState(Object.assign({}, history.state, { scroll: window.scrollY, inPortal: true }), ''); } catch (e) {}
   }
-  window.addEventListener('popstate', () => { readHash(); render(); });
+  function go(next, opts) {
+    opts = opts || {};
+    const fromList = !!(next.job && !state.job && state.segment);
+    saveScroll();
+    const h = hashFor(next);
+    const url = h || (location.pathname + location.search);
+    if (h !== location.hash || (!h && location.hash)) history.pushState({ inPortal: true, scroll: 0, fromList }, '', url);
+    readHash();
+    render();
+    if (opts.scrollTo === 'view') scrollToEl(state.job ? view : (opts.anchor || view));
+  }
+  function scrollToEl(el) {
+    const navH = (document.querySelector('.nav') || {}).offsetHeight || 0;
+    const top = el.getBoundingClientRect().top + window.scrollY - navH - 16;
+    window.scrollTo({ top: Math.max(0, top), behavior: 'auto' });
+  }
+  function onHistory() {
+    readHash();
+    render();
+    const s = history.state && typeof history.state.scroll === 'number' ? history.state.scroll : null;
+    if (s !== null) window.scrollTo(0, s);
+    else if (state.job || state.segment) scrollToEl(state.job ? view : segGrid);
+  }
+  window.addEventListener('popstate', onHistory);
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
   /* ---------- Render ---------- */
-  function jobItem(j, showBranche) {
-    const meta = [
+  function metaHtml(j) {
+    return [
       j.location && `<span>📍 ${esc(j.location)}</span>`,
       j.employment && `<span>${esc(j.employment)}</span>`,
       j.homeoffice && `<span>${esc(j.homeoffice)}</span>`,
       j.date && `<span>seit ${esc(fmtDate(j.date))}</span>`
     ].filter(Boolean).join('');
+  }
+  function badgesHtml(j, showBranche) {
+    return [
+      isNew(j.date) ? '<span class="badge new">Neu</span>' : '',
+      j.executive ? '<span class="badge gold">Executive</span>' : '',
+      showBranche ? j.branchen.filter(b => b !== OTHER).map(b => `<span class="badge gold">${esc(brancheLabel(b))}</span>`).join('') : '',
+      j.badges.map(b => `<span class="badge">${esc(b)}</span>`).join('')
+    ].join('');
+  }
+
+  function jobItem(j, showBranche) {
     const badges = [
       isNew(j.date) ? '<span class="badge new">Neu</span>' : '',
       showBranche ? j.branchen.filter(b => b !== OTHER).map(b => `<span class="badge gold">${esc(brancheLabel(b))}</span>`).join('') : '',
       j.badges.map(b => `<span class="badge">${esc(b)}</span>`).join('')
     ].join('');
     return `<li class="job fade-up">
-      <a class="job-link" href="${esc(CONFIG.detailUrl(j.id))}" target="_blank" rel="noopener">
+      <a class="job-link" href="#stelle/${esc(encodeURIComponent(j.id))}" data-job="${esc(j.id)}">
         <div>
           <div class="job-title">${esc(j.title)}</div>
-          <div class="job-meta">${meta}</div>
+          <div class="job-meta">${metaHtml(j)}</div>
           ${badges ? `<div class="job-badges">${badges}</div>` : ''}
         </div>
-        <span class="job-go">Details &amp; Bewerbung</span>
+        <span class="job-go">Zur Stelle</span>
       </a>
     </li>`;
   }
 
+  function initiativeBtn(label) {
+    return `<a href="${esc(initiativeUrl)}" class="btn btn-primary">${esc(label || 'Profil einreichen →')}</a>`;
+  }
+
   function listBlock(jobs, opts) {
     const chips = opts.chips.map(c =>
-      `<button class="chip" data-branche="${esc(c.key)}" aria-pressed="${c.key === opts.active}">${esc(c.label)}<span class="n">${c.n}</span></button>`
+      `<button type="button" class="chip" data-branche="${esc(c.key)}" aria-pressed="${c.key === opts.active}">${esc(c.label)}<span class="n">${c.n}</span></button>`
     ).join('');
     const filtered = jobs.filter(matchesQ);
     const items = filtered.length
       ? `<ul class="job-list">${filtered.map(j => jobItem(j, opts.showBranche)).join('')}</ul>`
       : `<div class="state-box"><p>${state.q ? 'Keine Positionen zu Ihrer Suche gefunden.' : 'Aktuell keine offenen Positionen in diesem Bereich. Gerne nehmen wir Ihr Profil initiativ auf.'}</p>
-         ${state.q ? '' : `<a href="${esc(initiativeUrl)}" class="btn btn-primary"${initiativeUrl === 'kontakt.html' ? '' : ' target="_blank" rel="noopener"'}>Profil einreichen →</a>`}</div>`;
+         ${state.q ? '<button type="button" class="btn btn-primary" data-clear-search>Suche zurücksetzen</button>' : initiativeBtn()}</div>`;
     return `<div class="filter-bar">
         <div class="chips">${chips}</div>
         <input class="search" type="search" placeholder="Titel oder Ort suchen" value="${esc(state.q)}" aria-label="Positionen durchsuchen">
-      </div>${items}`;
+      </div><div class="results">${items}</div>`;
   }
 
   function sortJobs(a) { return a.slice().sort((x, y) => (y.date || '').localeCompare(x.date || '')); }
@@ -664,7 +792,56 @@ const CONFIG = {
     return withAll ? [{ key: 'alle', label: 'Alle', n: pool.length }].concat(chips) : chips;
   }
 
+  function renderDetail() {
+    const j = byId[state.job];
+    segGrid.hidden = true;
+    if (!j) {
+      view.innerHTML = `<button type="button" class="back-link" data-back-overview>← Zur Übersicht</button>
+        <div class="state-box"><p>Diese Position ist leider nicht mehr ausgeschrieben oder bereits besetzt.</p>
+        <button type="button" class="btn btn-primary" data-back-overview>Alle offenen Positionen ansehen</button></div>`;
+      document.title = 'Jobportal — Rupp HR Partners';
+      return;
+    }
+    const seg = j.executive ? 'executives' : 'professionals';
+    const backLabel = (history.state && history.state.fromList) ? '← Zurück zur Liste' : (j.executive ? '← Alle Executive-Positionen' : '← Alle Professional-Positionen');
+    const desc = j.description ? sanitize(j.description) : '';
+    document.title = j.title + ' — Rupp HR Partners';
+    view.innerHTML = `
+      <button type="button" class="back-link" data-back-list data-seg="${seg}">${esc(backLabel)}</button>
+      <article class="job-detail fade-up">
+        <div class="job-detail-main">
+          <div class="eyebrow">${j.executive ? 'Executive' : 'Professional'}${j.branchen[0] !== OTHER ? ' · ' + esc(j.branchen.map(brancheLabel).join(', ')) : ''}</div>
+          <h2 class="job-detail-title">${esc(j.title)}</h2>
+          <div class="job-meta">${metaHtml(j)}</div>
+          <div class="job-badges">${badgesHtml(j, false)}</div>
+          <div class="job-desc">${desc || `<p>Die ausführliche Stellenbeschreibung finden Sie <a href="${esc(CONFIG.starhunterUrl(j.id))}">in unserem Bewerberportal</a>.</p>`}</div>
+          <div class="job-detail-bottom">
+            <a class="btn btn-primary" href="${esc(CONFIG.applyUrl(j.id))}">Jetzt bewerben →</a>
+            <button type="button" class="btn btn-ghost" data-back-list data-seg="${seg}">${esc(backLabel)}</button>
+          </div>
+        </div>
+        <aside class="job-detail-side">
+          <div class="side-card">
+            <div class="side-title">Interesse?</div>
+            <p>Bewerben Sie sich in wenigen Minuten — gerne auch nur mit Ihrem Lebenslauf. Ihre Unterlagen werden vertraulich behandelt.</p>
+            <a class="btn btn-primary side-btn" href="${esc(CONFIG.applyUrl(j.id))}">Jetzt bewerben →</a>
+            <div class="side-sep"></div>
+            <div class="side-title">Fragen vorab?</div>
+            <p>Sprechen Sie uns direkt an — diskret und unverbindlich.</p>
+            <a class="side-link" href="tel:+491606434962">+49 160 643 4962</a>
+            <a class="side-link" href="kontakt.html">Kontakt aufnehmen →</a>
+            <div class="side-sep"></div>
+            <button type="button" class="side-link side-copy" data-copy-link>Link zur Stelle kopieren</button>
+          </div>
+        </aside>
+      </article>`;
+  }
+
   function render() {
+    if (!loaded) return;
+    if (state.job) { renderDetail(); return; }
+    segGrid.hidden = false;
+    document.title = 'Jobportal — Rupp HR Partners';
     document.querySelectorAll('.segment-card').forEach(c => c.setAttribute('aria-pressed', String(c.dataset.segment === state.segment)));
 
     if (!state.segment) {
@@ -681,7 +858,6 @@ const CONFIG = {
       return;
     }
 
-    // Professionals: erst Branche wählen, dann Liste
     if (!state.branche) {
       const counts = {};
       pool.forEach(j => j.branchen.forEach(b => counts[b] = (counts[b] || 0) + 1));
@@ -690,7 +866,7 @@ const CONFIG = {
       tiles.push({ key: 'alle', label: 'Alle Branchen', desc: 'Sämtliche Professional-Positionen auf einen Blick', n: pool.length });
       view.innerHTML = `<div class="view-head fade-up"><div><h3>In welcher Branche sind Sie zu Hause?</h3><p>Wählen Sie eine Branche — wir zeigen Ihnen die passenden Positionen.</p></div></div>
         <div class="branche-grid">${tiles.map((t, i) => `
-          <button class="branche-tile fade-up${t.n ? '' : ' is-empty'}" style="animation-delay:${i * 40}ms" data-branche="${esc(t.key)}">
+          <button type="button" class="branche-tile fade-up${t.n ? '' : ' is-empty'}" style="animation-delay:${i * 40}ms" data-branche="${esc(t.key)}">
             <span class="tile-count">${t.n ? plural(t.n) : 'aktuell keine'}</span>
             <h4>${esc(t.label)}</h4>
             <p>${esc(t.desc)}</p>
@@ -701,27 +877,54 @@ const CONFIG = {
 
     const active = state.branche;
     const title = active === 'alle' ? 'Alle Professional-Positionen' : brancheLabel(active);
-    view.innerHTML = `<button class="back-link" data-back>← Alle Branchen</button>
-      <div class="view-head fade-up"><div><h3>${esc(title)}</h3><p>${plural(pool.filter(j => inBranche(j, active)).length)} für Professionals.</p></div></div>`
-      + listBlock(pool.filter(j => inBranche(j, active)), { chips: brancheChips(pool, true), active, showBranche: active === 'alle' });
+    const inB = pool.filter(j => inBranche(j, active));
+    view.innerHTML = `<button type="button" class="back-link" data-back>← Alle Branchen</button>
+      <div class="view-head fade-up"><div><h3>${esc(title)}</h3><p>${plural(inB.length)} für Professionals.</p></div></div>`
+      + listBlock(inB, { chips: brancheChips(pool, true), active, showBranche: active === 'alle' });
   }
 
   /* ---------- Events ---------- */
   document.querySelectorAll('.segment-card').forEach(c => c.addEventListener('click', () => {
     state.q = '';
-    go(c.dataset.segment === state.segment && !state.branche ? null : c.dataset.segment, null);
-    if (state.segment) view.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const same = c.dataset.segment === state.segment && !state.branche;
+    go({ segment: same ? null : c.dataset.segment }, { scrollTo: same ? null : 'view' });
   }));
 
   view.addEventListener('click', e => {
-    if (e.target.closest('[data-back]')) { state.q = ''; go('professionals', null); return; }
+    const jl = e.target.closest('[data-job]');
+    if (jl) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return; // neuer Tab erlaubt
+      e.preventDefault();
+      go({ job: jl.dataset.job }, { scrollTo: 'view' });
+      return;
+    }
+    if (e.target.closest('[data-back-list]')) {
+      // Kam der Besucher aus der Liste, einfach einen Schritt zurück (Filter + Scrollposition bleiben erhalten)
+      if (history.state && history.state.fromList) { history.back(); return; }
+      go({ segment: e.target.closest('[data-back-list]').dataset.seg }, { scrollTo: 'view' });
+      return;
+    }
+    if (e.target.closest('[data-back-overview]')) { go({}, {}); window.scrollTo(0, 0); return; }
+    if (e.target.closest('[data-back]')) { state.q = ''; go({ segment: 'professionals' }, { scrollTo: 'view' }); return; }
+    if (e.target.closest('[data-clear-search]')) { state.q = ''; render(); return; }
+    if (e.target.closest('[data-copy-link]')) {
+      const btn = e.target.closest('[data-copy-link]');
+      const done = () => { btn.textContent = 'Link kopiert ✓'; setTimeout(() => { btn.textContent = 'Link zur Stelle kopieren'; }, 2000); };
+      if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(done, () => window.prompt('Link kopieren:', location.href));
+      else window.prompt('Link kopieren:', location.href);
+      return;
+    }
     const t = e.target.closest('.branche-tile');
     if (t) {
-      if (t.classList.contains('is-empty')) { initiativeUrl === 'kontakt.html' ? (location.href = initiativeUrl) : window.open(initiativeUrl, '_blank', 'noopener'); return; }
-      go('professionals', t.dataset.branche); return;
+      if (t.classList.contains('is-empty')) { location.href = initiativeUrl; return; }
+      go({ segment: 'professionals', branche: t.dataset.branche }, { scrollTo: 'view' });
+      return;
     }
     const c = e.target.closest('.chip');
-    if (c) go(state.segment, c.dataset.branche === 'alle' && state.segment === 'executives' ? null : c.dataset.branche);
+    if (c) {
+      const b = c.dataset.branche;
+      go({ segment: state.segment, branche: (b === 'alle' && state.segment === 'executives') ? null : b });
+    }
   });
 
   view.addEventListener('input', e => {
@@ -730,7 +933,7 @@ const CONFIG = {
     const pos = e.target.selectionStart;
     render();
     const s = view.querySelector('.search');
-    if (s) { s.focus(); s.setSelectionRange(pos, pos); }
+    if (s) { s.focus(); try { s.setSelectionRange(pos, pos); } catch (err) {} }
   });
 
   /* ---------- Daten laden ---------- */
@@ -746,14 +949,18 @@ const CONFIG = {
     const initiative = list.find(j => norm(j.position).startsWith(pre));
     list = list.filter(j => !norm(j.position).startsWith(pre));
     if (initiative) {
-      const url = CONFIG.detailUrl(initiative.id);
-      document.querySelectorAll('.initiativ a.btn').forEach(a => { a.href = url; a.target = '_blank'; a.rel = 'noopener'; });
-      initiativeUrl = url;
+      initiativeUrl = CONFIG.applyUrl(initiative.id);
+      document.querySelectorAll('.initiativ a.btn').forEach(a => { a.href = initiativeUrl; });
     }
     JOBS = list.map(classify);
+    byId = Object.fromEntries(JOBS.map(j => [j.id, j]));
+    loaded = true;
     setCounts();
     readHash();
+    try { history.replaceState(Object.assign({}, history.state, { inPortal: true }), ''); } catch (e) {}
     render();
+    if (state.job) scrollToEl(view);
+    else if (state.segment && location.hash) scrollToEl(segGrid);
   }
 
   if (window.JOBS_PREVIEW) { start(window.JOBS_PREVIEW); return; }
@@ -763,7 +970,7 @@ const CONFIG = {
     .then(start)
     .catch(() => {
       view.innerHTML = `<div class="state-box"><p>Die Stellenübersicht konnte gerade nicht geladen werden.</p>
-        <a class="btn btn-primary" href="${CONFIG.fallbackUrl}" target="_blank" rel="noopener">Alle Positionen in unserem Bewerberportal →</a></div>`;
+        <a class="btn btn-primary" href="${CONFIG.fallbackUrl}">Alle Positionen in unserem Bewerberportal →</a></div>`;
     });
 })();
 </script>

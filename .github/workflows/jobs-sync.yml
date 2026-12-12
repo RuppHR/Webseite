@@ -31,7 +31,7 @@ jobs:
           jq '{
                 updated: (now | todate),
                 jobs: [ .data[] | {
-                  id, position, location, employment, homeoffice, publishing_date,
+                  id, position, location, employment, homeoffice, publishing_date, description,
                   functions: [ (.functions // [])[] | select(. != "") ]
                 } ]
               }' /tmp/raw.json > /tmp/jobs.json
