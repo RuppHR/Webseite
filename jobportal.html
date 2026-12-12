@@ -352,10 +352,11 @@ p { color: var(--color-body); line-height: 1.7; }
 .job-desc { margin-top: 32px; padding-top: 28px; border-top: 1px solid var(--color-line); font-size: 15px; color: var(--color-body); }
 .job-desc p { margin: 0 0 14px; font-size: 15px; }
 .job-desc strong, .job-desc b { color: var(--color-ink); font-weight: 600; }
-.job-desc p > strong:only-child, .job-desc h2, .job-desc h3, .job-desc h4 {
+.job-desc p.sub, .job-desc h2, .job-desc h3, .job-desc h4 {
   display: block; font-family: var(--font-display); font-size: 18px; font-weight: 500;
   color: var(--color-ink); margin-top: 26px; letter-spacing: -0.01em;
 }
+.job-desc > :first-child { margin-top: 0; }
 .job-desc ul, .job-desc ol { margin: 0 0 18px; padding-left: 0; list-style: none; }
 .job-desc li { position: relative; padding-left: 22px; margin-bottom: 8px; line-height: 1.6; }
 .job-desc li::before { content: "—"; position: absolute; left: 0; color: var(--color-gold); }
@@ -625,7 +626,12 @@ const CONFIG = {
     const root = doc.body.firstChild;
     walk(root);
     // leere Absätze entfernen
-    root.querySelectorAll('p').forEach(p => { if (!p.textContent.trim() && !p.querySelector('br')) p.remove(); });
+    root.querySelectorAll('p').forEach(p => { if (!p.textContent.replace(/\u00a0/g, '').trim()) p.remove(); });
+    // Absätze, die nur aus Fettdruck bestehen, als Zwischenüberschrift darstellen
+    root.querySelectorAll('p').forEach(p => {
+      const st = p.querySelector('strong, b');
+      if (st && p.textContent.replace(/\s+/g, ' ').trim() === st.textContent.replace(/\s+/g, ' ').trim()) p.classList.add('sub');
+    });
     return root.innerHTML;
   }
 
