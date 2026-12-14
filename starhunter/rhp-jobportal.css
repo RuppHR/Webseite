@@ -1,0 +1,145 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap");
+
+/* ============================================================
+   Starhunter Job-Portal – Rupp HR Partners Design
+   Farben & Schrift wie rupp-hrpartners.de
+   ============================================================ */
+
+:root {
+  --rhp-ink:        #1a2332;
+  --rhp-ink-soft:   #1a3a52;
+  --rhp-gold:       #c89b5e;
+  --rhp-gold-dark:  #a87f43;
+  --rhp-sand:       #f4f1ec;
+  --rhp-sand-dark:  #e8e3d8;
+  --rhp-body:       #4a4538;
+  --rhp-muted:      #6b5d4a;
+  --rhp-line:       rgba(26, 35, 50, 0.12);
+  --rhp-font:       "Inter Tight", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --bs-primary: var(--rhp-ink-soft);
+  --bs-body-font-family: var(--rhp-font);
+  --bs-body-color: var(--rhp-ink);
+  --bs-body-bg: #ffffff;
+}
+
+body, #app, .app { font-family: var(--rhp-font); color: var(--rhp-ink); background: #fff; }
+
+/* Starhunter-Farbklassen */
+.bg-primary-1     { background-color: var(--rhp-ink) !important; }
+.text-primary-1   { color: var(--rhp-ink-soft) !important; }
+.border-primary-1 { border-color: var(--rhp-ink-soft) !important; }
+.bg-primary-3     { background-color: var(--rhp-gold) !important; color: #fff !important; }
+.bg-primary-4     { background-color: var(--rhp-sand) !important; }
+
+/* Top-Navigation */
+nav.nav.shadow { box-shadow: none !important; border-bottom: 1px solid var(--rhp-line); }
+
+/* NEU: Haus-Symbol ausblenden.
+   Es führt fest zur Starhunter-Übersicht statt zu rupp-hrpartners.de.
+   Der Weg zurück läuft über „Zurück“ bzw. den Link in der Fußzeile. */
+nav.nav button:has(> .bi-house),
+nav.nav button[aria-label="Zurück zur Startseite"],
+nav.nav button[aria-label="Back to home"] { display: none !important; }
+
+/* Header: Suche + Filter */
+header.header { padding: 2rem 0 !important; }
+header.header .searchbar.form-control {
+  border: 0; border-radius: 4px 0 0 4px; font-size: 1rem; padding: .85rem 1rem;
+}
+header.header #button-addon1 { border-radius: 0 4px 4px 0; }
+header.header #button-addon1:hover { background-color: var(--rhp-gold-dark) !important; }
+#filterlist .btn.dropdown-toggle.btn-secondary {
+  background: transparent; color: #fff;
+  border: 1px solid rgba(255,255,255,.45); border-radius: 999px;
+  padding: .35rem .95rem; font-size: .875rem; font-weight: 500;
+}
+#filterlist .btn.dropdown-toggle.btn-secondary:hover,
+#filterlist .btn.dropdown-toggle.btn-secondary.show {
+  background: var(--rhp-gold); border-color: var(--rhp-gold); color: #fff;
+}
+.dropdown-item.active, .dropdown-item:active { background-color: var(--rhp-ink-soft); }
+
+/* Stellenliste */
+#container { padding-top: 2rem; padding-bottom: 2.5rem; }
+aside.vstack { gap: .75rem; }
+section.card {
+  background: #fff !important;
+  border: 1px solid var(--rhp-line) !important;
+  border-radius: 8px !important;
+  cursor: pointer;
+  transition: border-color .15s, box-shadow .15s;
+}
+section.card:hover { border-color: var(--rhp-gold) !important; box-shadow: 0 6px 18px rgba(26,35,50,.06); }
+section.card.selected-card {
+  border-color: var(--rhp-ink-soft) !important;
+  box-shadow: inset 4px 0 0 var(--rhp-gold);
+}
+section.card .card-title { font-size: 1.05rem; font-weight: 600; color: var(--rhp-ink); letter-spacing: -.01em; margin-bottom: .5rem !important; }
+section.card .card-subtitle { color: var(--rhp-muted) !important; font-size: .875rem; margin-bottom: .25rem !important; }
+section.card .card-subtitle i { color: var(--rhp-gold); margin-right: .35rem; }
+section.card .badge {
+  color: var(--rhp-ink-soft) !important; font-weight: 500 !important;
+  border: 1px solid var(--rhp-sand-dark); border-radius: 999px !important;
+  padding: .35em .8em; margin-top: .4rem;
+}
+section.card .bi-pin-fill { color: var(--rhp-gold) !important; }
+
+/* Kachel-Raster (Layout „Liste“ in Starhunter) */
+.col-12 > aside.vstack,
+.row.d-lg-none > aside.vstack {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.25rem !important;
+  align-items: stretch;
+}
+.col-12 > aside.vstack > section.card,
+.row.d-lg-none > aside.vstack > section.card { height: 100%; margin: 0 !important; }
+aside.vstack > section.card .card-body { padding: 1.5rem; position: relative; padding-bottom: 3rem; }
+aside.vstack > section.card .card-title { font-size: 1.15rem; min-height: 2.6em; }
+.col-12 > aside.vstack > section.card .card-body::after,
+.row.d-lg-none > aside.vstack > section.card .card-body::after {
+  content: "Zur Stelle \2192";
+  position: absolute; left: 1.5rem; bottom: 1.1rem;
+  font-size: .8rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
+  color: var(--rhp-gold);
+}
+.col-12 > aside.vstack > section.card:hover .card-body::after { color: var(--rhp-ink-soft); }
+header.header { padding: 2.25rem 0 !important; }
+
+/* Detailansicht */
+article.overflow-y-auto {
+  background: #fff; border: 1px solid var(--rhp-line);
+  border-radius: 12px; padding: 2rem 2.25rem;
+  color: var(--rhp-body);
+}
+article.overflow-y-auto h1 { font-size: 1.85rem; font-weight: 500; letter-spacing: -.02em; color: var(--rhp-ink); }
+article.overflow-y-auto h2, article.overflow-y-auto h3,
+article.overflow-y-auto strong { color: var(--rhp-ink); }
+article.overflow-y-auto h2, article.overflow-y-auto h3 { font-weight: 600; margin-top: 1.75rem; }
+article.overflow-y-auto li::marker { color: var(--rhp-gold); }
+
+/* Buttons */
+button.bg-primary-1.text-white {
+  background-color: var(--rhp-ink-soft) !important;
+  border-radius: 4px !important; padding: .8rem 1.6rem !important;
+  font-size: .875rem; font-weight: 500;
+  transition: background-color .15s;
+}
+button.bg-primary-1.text-white:hover { background-color: var(--rhp-ink) !important; }
+button.border-primary-1.bg-transparent { border-radius: 4px !important; }
+
+/* Formulare (Bewerbung) */
+.form-control:focus, .form-select:focus {
+  border-color: var(--rhp-gold); box-shadow: 0 0 0 .2rem rgba(200,155,94,.2);
+}
+.form-check-input:checked { background-color: var(--rhp-ink-soft); border-color: var(--rhp-ink-soft); }
+
+/* Footer */
+.app > .text-center.py-2.container-fluid { color: var(--rhp-muted); font-size: .8rem; border-top: 1px solid var(--rhp-line); background: var(--rhp-sand); }
+
+/* NEU: Link „Zurück zu Rupp HR Partners“ in der Fußzeile */
+.rhp-back { display: inline-block; margin: .4rem 0; font-size: .875rem; font-weight: 500; color: var(--rhp-ink-soft) !important; text-decoration: none; }
+.rhp-back:hover { color: var(--rhp-gold-dark) !important; }
+
+:focus-visible { outline: 2px solid var(--rhp-gold); outline-offset: 2px; }
