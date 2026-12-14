@@ -371,6 +371,15 @@ p { color: var(--color-body); line-height: 1.7; }
 .side-link { display: block; font-size: 14px; font-weight: 500; color: var(--color-ink-soft); margin-bottom: 8px; background: none; border: none; padding: 0; cursor: pointer; font-family: var(--font-body); text-align: left; }
 .side-copy { color: var(--color-muted); font-weight: 400; }
 
+/* Eingebettetes Bewerbungsformular */
+.apply-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 24px; }
+.apply-head p { font-size: 15px; max-width: 560px; }
+.apply-note { font-size: 13px; color: var(--color-muted); background: var(--color-sand); border-radius: var(--radius-pill); padding: 8px 16px; }
+.apply-frame-wrap { border: 1px solid var(--color-line); border-radius: var(--radius-md); overflow: hidden; background: #fff; }
+.apply-frame { display: block; width: 100%; height: max(82vh, 720px); border: 0; }
+.apply-fallback { margin-top: 14px; font-size: 13px; color: var(--color-muted); }
+.apply-fallback a { color: var(--color-ink-soft); text-decoration: underline; }
+
 @media (max-width: 960px) {
   .job-detail { grid-template-columns: 1fr; gap: 32px; }
   .job-detail-side { position: static; }
@@ -599,6 +608,7 @@ const CONFIG = {
   let JOBS = [];
   let byId = {};
   let initiativeUrl = 'kontakt.html';
+  let initiativeId = null;
   let loaded = false;
   const state = { segment: null, branche: null, job: null, q: '' };
   const view = document.getElementById('view');
@@ -688,34 +698,44 @@ const CONFIG = {
      #professionals                  Branchen-Kacheln
      #professionals/bauwesen         Professionals einer Branche
      #stelle/<id>                    Stellendetails
+     #stelle/<id>/bewerben           Bewerbungsformular (eingebettet)
+     #bewerben                       Initiativbewerbung (eingebettet)
   */
   function hashFor(s) {
-    if (s.job) return '#stelle/' + encodeURIComponent(s.job);
+    if (s.apply && !s.job) return '#bewerben';
+    if (s.job) return '#stelle/' + encodeURIComponent(s.job) + (s.apply ? '/bewerben' : '');
     if (!s.segment) return '';
     return '#' + s.segment + (s.branche ? '/' + encodeURIComponent(s.branche) : '');
   }
-  function readHash() {
-    const parts = location.hash.replace(/^#/, '').split('/').map(p => { try { return decodeURIComponent(p); } catch (e) { return p; } });
-    state.job = null; state.segment = null; state.branche = null;
-    if (parts[0] === 'stelle' && parts[1]) { state.job = parts[1]; return; }
+  function parseHash(hash) {
+    const parts = String(hash || '').replace(/^#/, '').split('/').map(p => { try { return decodeURIComponent(p); } catch (e) { return p; } });
+    const r = { job: null, segment: null, branche: null, apply: false };
+    if (parts[0] === 'bewerben') { r.apply = true; return r; }
+    if (parts[0] === 'stelle' && parts[1]) { r.job = parts[1]; r.apply = parts[2] === 'bewerben'; return r; }
     if (parts[0] === 'executives' || parts[0] === 'professionals') {
-      state.segment = parts[0];
-      if (parts[1] && VALID_BRANCHEN.has(parts[1])) state.branche = parts[1];
+      r.segment = parts[0];
+      if (parts[1] && VALID_BRANCHEN.has(parts[1])) r.branche = parts[1];
     }
+    return r;
   }
+  function readHash() { Object.assign(state, parseHash(location.hash)); }
   function saveScroll() {
     try { history.replaceState(Object.assign({}, history.state, { scroll: window.scrollY, inPortal: true }), ''); } catch (e) {}
   }
   function go(next, opts) {
     opts = opts || {};
-    const fromList = !!(next.job && !state.job && state.segment);
+    const fromList = !!(next.job && !next.apply && !state.job && state.segment);
+    const prev = history.state || {};
+    const listHash = (next.job && !state.job && state.segment) ? location.hash
+      : (next.job && state.job === next.job ? (prev.listHash || '') : '');
+    const returnHash = (next.apply && !state.apply) ? location.hash : ((history.state && history.state.returnHash) || '');
     saveScroll();
     const h = hashFor(next);
     const url = h || (location.pathname + location.search);
-    if (h !== location.hash || (!h && location.hash)) history.pushState({ inPortal: true, scroll: 0, fromList }, '', url);
+    if (h !== location.hash || (!h && location.hash)) history.pushState({ inPortal: true, scroll: 0, fromList, listHash, returnHash: next.apply ? returnHash : '' }, '', url);
     readHash();
     render();
-    if (opts.scrollTo === 'view') scrollToEl(state.job ? view : (opts.anchor || view));
+    if (opts.scrollTo === 'view') scrollToEl(view);
   }
   function scrollToEl(el) {
     const navH = (document.querySelector('.nav') || {}).offsetHeight || 0;
@@ -727,7 +747,7 @@ const CONFIG = {
     render();
     const s = history.state && typeof history.state.scroll === 'number' ? history.state.scroll : null;
     if (s !== null) window.scrollTo(0, s);
-    else if (state.job || state.segment) scrollToEl(state.job ? view : segGrid);
+    else if (state.job || state.apply || state.segment) scrollToEl((state.job || state.apply) ? view : segGrid);
   }
   window.addEventListener('popstate', onHistory);
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
@@ -769,7 +789,7 @@ const CONFIG = {
   }
 
   function initiativeBtn(label) {
-    return `<a href="${esc(initiativeUrl)}" class="btn btn-primary">${esc(label || 'Profil einreichen →')}</a>`;
+    return `<a href="${esc(initiativeUrl)}" class="btn btn-primary"${initiativeId ? ' data-apply-initiative' : ''}>${esc(label || 'Profil einreichen →')}</a>`;
   }
 
   function listBlock(jobs, opts) {
@@ -809,7 +829,7 @@ const CONFIG = {
       return;
     }
     const seg = j.executive ? 'executives' : 'professionals';
-    const backLabel = (history.state && history.state.fromList) ? '← Zurück zur Liste' : (j.executive ? '← Alle Executive-Positionen' : '← Alle Professional-Positionen');
+    const backLabel = (history.state && (history.state.fromList || history.state.listHash)) ? '← Zurück zur Liste' : (j.executive ? '← Alle Executive-Positionen' : '← Alle Professional-Positionen');
     const desc = j.description ? sanitize(j.description) : '';
     document.title = j.title + ' — Rupp HR Partners';
     view.innerHTML = `
@@ -822,7 +842,7 @@ const CONFIG = {
           <div class="job-badges">${badgesHtml(j, false)}</div>
           <div class="job-desc">${desc || `<p>Die ausführliche Stellenbeschreibung finden Sie <a href="${esc(CONFIG.starhunterUrl(j.id))}">in unserem Bewerberportal</a>.</p>`}</div>
           <div class="job-detail-bottom">
-            <a class="btn btn-primary" href="${esc(CONFIG.applyUrl(j.id))}">Jetzt bewerben →</a>
+            <a class="btn btn-primary" href="#stelle/${esc(encodeURIComponent(j.id))}/bewerben" data-apply-job="${esc(j.id)}">Jetzt bewerben →</a>
             <button type="button" class="btn btn-ghost" data-back-list data-seg="${seg}">${esc(backLabel)}</button>
           </div>
         </div>
@@ -830,7 +850,7 @@ const CONFIG = {
           <div class="side-card">
             <div class="side-title">Interesse?</div>
             <p>Bewerben Sie sich in wenigen Minuten — gerne auch nur mit Ihrem Lebenslauf. Ihre Unterlagen werden vertraulich behandelt.</p>
-            <a class="btn btn-primary side-btn" href="${esc(CONFIG.applyUrl(j.id))}">Jetzt bewerben →</a>
+            <a class="btn btn-primary side-btn" href="#stelle/${esc(encodeURIComponent(j.id))}/bewerben" data-apply-job="${esc(j.id)}">Jetzt bewerben →</a>
             <div class="side-sep"></div>
             <div class="side-title">Fragen vorab?</div>
             <p>Sprechen Sie uns direkt an — diskret und unverbindlich.</p>
@@ -843,8 +863,38 @@ const CONFIG = {
       </article>`;
   }
 
+  function renderApply() {
+    segGrid.hidden = true;
+    const j = state.job ? byId[state.job] : null;
+    const id = state.job ? (j && j.id) : initiativeId;
+    if (!id) {
+      view.innerHTML = `<button type="button" class="back-link" data-back-overview>← Zur Übersicht</button>
+        <div class="state-box"><p>${state.job ? 'Diese Position ist leider nicht mehr ausgeschrieben oder bereits besetzt.' : 'Das Bewerbungsformular ist gerade nicht verfügbar.'}</p>
+        <a class="btn btn-primary" href="kontakt.html">Kontakt aufnehmen →</a></div>`;
+      return;
+    }
+    const title = j ? j.title : 'Initiativbewerbung';
+    const back = j ? '← Zurück zur Stellenbeschreibung' : '← Zurück zum Jobportal';
+    document.title = 'Bewerbung: ' + title + ' — Rupp HR Partners';
+    view.innerHTML = `
+      <button type="button" class="back-link" data-back-apply>${esc(back)}</button>
+      <div class="apply-head fade-up">
+        <div>
+          <div class="eyebrow">Bewerbung</div>
+          <h2 class="job-detail-title">${esc(title)}</h2>
+          ${j ? `<div class="job-meta">${metaHtml(j)}</div>` : '<p>Kein passendes Mandat dabei? Wir nehmen Ihr Profil gerne auf und melden uns bei passender Gelegenheit.</p>'}
+        </div>
+        <div class="apply-note">🔒 Ihre Angaben werden verschlüsselt an uns übermittelt und vertraulich behandelt.</div>
+      </div>
+      <div class="apply-frame-wrap">
+        <iframe class="apply-frame" src="${esc(CONFIG.applyUrl(id))}" title="Bewerbungsformular: ${esc(title)}" allow="clipboard-read *; clipboard-write *" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+      <p class="apply-fallback">Formular wird nicht richtig angezeigt? <a href="${esc(CONFIG.applyUrl(id))}" target="_blank" rel="noopener">In neuem Fenster öffnen</a> oder <a href="kontakt.html">Kontakt aufnehmen</a>.</p>`;
+  }
+
   function render() {
     if (!loaded) return;
+    if (state.apply) { renderApply(); return; }
     if (state.job) { renderDetail(); return; }
     segGrid.hidden = false;
     document.title = 'Jobportal — Rupp HR Partners';
@@ -896,7 +946,31 @@ const CONFIG = {
     go({ segment: same ? null : c.dataset.segment }, { scrollTo: same ? null : 'view' });
   }));
 
+  // „Profil einreichen“ / Initiativbewerbung überall auf der Seite
+  document.addEventListener('click', e => {
+    const a = e.target.closest('[data-apply-initiative]');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
+    e.preventDefault();
+    state.q = '';
+    go({ apply: true }, { scrollTo: 'view' });
+  });
+
   view.addEventListener('click', e => {
+    const ap = e.target.closest('[data-apply-job]');
+    if (ap) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
+      e.preventDefault();
+      go({ job: ap.dataset.applyJob, apply: true }, { scrollTo: 'view' });
+      return;
+    }
+    if (e.target.closest('[data-back-apply]')) {
+      // Kein history.back(): Klicks im eingebetteten Formular erzeugen eigene Verlaufseinträge
+      if (state.job) { go({ job: state.job }, { scrollTo: 'view' }); return; }
+      const ret = parseHash((history.state && history.state.returnHash) || '');
+      go(ret, { scrollTo: ret.segment ? 'view' : null });
+      if (!ret.segment && !ret.job) window.scrollTo(0, 0);
+      return;
+    }
     const jl = e.target.closest('[data-job]');
     if (jl) {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return; // neuer Tab erlaubt
@@ -907,6 +981,7 @@ const CONFIG = {
     if (e.target.closest('[data-back-list]')) {
       // Kam der Besucher aus der Liste, einfach einen Schritt zurück (Filter + Scrollposition bleiben erhalten)
       if (history.state && history.state.fromList) { history.back(); return; }
+      if (history.state && history.state.listHash) { go(parseHash(history.state.listHash), { scrollTo: 'view' }); return; }
       go({ segment: e.target.closest('[data-back-list]').dataset.seg }, { scrollTo: 'view' });
       return;
     }
@@ -922,7 +997,7 @@ const CONFIG = {
     }
     const t = e.target.closest('.branche-tile');
     if (t) {
-      if (t.classList.contains('is-empty')) { location.href = initiativeUrl; return; }
+      if (t.classList.contains('is-empty')) { if (initiativeId) go({ apply: true }, { scrollTo: 'view' }); else location.href = initiativeUrl; return; }
       go({ segment: 'professionals', branche: t.dataset.branche }, { scrollTo: 'view' });
       return;
     }
@@ -955,8 +1030,9 @@ const CONFIG = {
     const initiative = list.find(j => norm(j.position).startsWith(pre));
     list = list.filter(j => !norm(j.position).startsWith(pre));
     if (initiative) {
-      initiativeUrl = CONFIG.applyUrl(initiative.id);
-      document.querySelectorAll('.initiativ a.btn').forEach(a => { a.href = initiativeUrl; });
+      initiativeId = String(initiative.id);
+      initiativeUrl = '#bewerben';
+      document.querySelectorAll('.initiativ a.btn').forEach(a => { a.href = initiativeUrl; a.setAttribute('data-apply-initiative', ''); });
     }
     JOBS = list.map(classify);
     byId = Object.fromEntries(JOBS.map(j => [j.id, j]));
@@ -965,7 +1041,7 @@ const CONFIG = {
     readHash();
     try { history.replaceState(Object.assign({}, history.state, { inPortal: true }), ''); } catch (e) {}
     render();
-    if (state.job) scrollToEl(view);
+    if (state.job || state.apply) scrollToEl(view);
     else if (state.segment && location.hash) scrollToEl(segGrid);
   }
 
